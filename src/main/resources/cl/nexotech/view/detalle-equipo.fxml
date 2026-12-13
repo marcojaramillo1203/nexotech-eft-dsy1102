@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.nexotech.controller.DetalleEquipoController"
+      spacing="12" prefWidth="520" styleClass="modal-root">
+    <padding>
+        <Insets top="22" right="24" bottom="22" left="24"/>
+    </padding>
+
+    <Label fx:id="lblCodigoTipo" text="NX-1001 | Notebook" styleClass="detail-tag"/>
+    <Label fx:id="lblMarcaModelo" text="Marca Modelo" styleClass="modal-title"/>
+    <Separator/>
+
+    <VBox spacing="6" styleClass="subtipo-box">
+        <HBox spacing="8">
+            <Label text="Estado actual:" styleClass="field-label"/>
+            <Label fx:id="lblEstado" text="Reservado" styleClass="detail-value"/>
+        </HBox>
+        <HBox spacing="8">
+            <Label text="Especificaciones:" styleClass="field-label"/>
+            <Label fx:id="lblEspecificaciones" text="-" styleClass="detail-value"/>
+        </HBox>
+        <HBox spacing="8">
+            <Label text="Garantia:" styleClass="field-label"/>
+            <Label fx:id="lblGarantia" text="-" styleClass="detail-value"/>
+        </HBox>
+    </VBox>
+
+    <VBox spacing="6" styleClass="subtipo-box">
+        <Label text="Datos del Cliente" styleClass="subtipo-title"/>
+        <Label fx:id="lblClienteNombre" text="-" styleClass="detail-value"/>
+        <Label fx:id="lblClienteContacto" text="-" styleClass="status-muted"/>
+    </VBox>
+
+    <VBox spacing="8" styleClass="subtipo-box">
+        <Label text="Calculo de Precio y Simulacion de Descuento" styleClass="subtipo-title"/>
+        <HBox>
+            <Label text="Precio Base:" styleClass="field-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPrecioBase" text="$0" styleClass="detail-value"/>
+        </HBox>
+        <HBox>
+            <Label text="Precio Final (con recargos por tipo):" styleClass="field-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPrecioFinal" text="$0" styleClass="kpi-value-accent"/>
+        </HBox>
+        <Separator/>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Descuento comercial:" styleClass="field-label"/>
+            <Slider fx:id="sldDescuento" min="0" max="30" value="0" blockIncrement="5" majorTickUnit="5" snapToTicks="true" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPorcentajeDescuento" text="0%" styleClass="detail-value" prefWidth="38"/>
+        </HBox>
+        <HBox>
+            <Label text="Total Simulado:" styleClass="field-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPrecioConDescuento" text="$0" styleClass="kpi-value-success"/>
+        </HBox>
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Cerrar" onAction="#handleCerrar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
